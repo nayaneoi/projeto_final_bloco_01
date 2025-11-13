@@ -1,8 +1,18 @@
 import readlinesync = require("readline-sync");
+import { ProdController } from "./srs/Controller/ProdController";
+import { TipoProduto } from "./srs/Model/TipoProduto";
 
 export function main() {
 
-    let opcao: number;
+    let produto: ProdController = new ProdController ();
+
+    let opcao, codigo, preco: number;
+    let tamanho: string;
+
+    console.log
+
+    //let pd1: TipoProduto = new TipoProduto(.(), 123, "Caneca Natalina", 30, "Caneca Personalizada"); produto.criarproduto(pd1);
+
 
     while (true) {
 
@@ -38,6 +48,8 @@ export function main() {
                 break;
             case 2:
                 console.log("\n\nListar todas os Produtos\n\n");
+
+                produto.listarproduto()
 
                 break;
             case 3:

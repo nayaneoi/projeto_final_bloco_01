@@ -1,4 +1,4 @@
-export class Produto {
+export abstract class Produto {
 
     private _codigo: number;
     private _nomeproduto: string;
@@ -47,8 +47,15 @@ export class Produto {
         this._preco = preco;
     }
 
+    public visualizar(): void{
 
-
-
+        console.log("\n\n****************************************************************");
+        console.log("Dados do Produto: ");
+        console.log("****************************************************************");
+        console.log("Código do Produto: " + this._codigo);
+        console.log("Produto: " + this._nomeproduto);
+        console.log("Tamanho: " + this._tamanho);
+        console.log("Preço: " + this._preco.toFixed(2));
+    }
 }
 
