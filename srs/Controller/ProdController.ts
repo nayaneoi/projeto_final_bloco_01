@@ -1,5 +1,5 @@
 import { Produto } from "../Model/Produto";
-import { TipoProduto } from "../Model/TipoProduto";
+import { Caneca } from "../Model/Caneca";
 import { ProdRepository } from "../Repository/ProdRepository";
 
 export class ProdController implements ProdRepository{
@@ -7,9 +7,9 @@ export class ProdController implements ProdRepository{
     private listaProdutos: Array<Produto> = new Array<Produto>();
     codigo: number = 0;
 
-    criarproduto(codigo: number): void {
-        this.listaProdutos.push(codigo);
-        console.log("\nO Produto: " + codigo)
+    criarproduto(produto: Produto): void {
+        this.listaProdutos.push(produto);
+        console.log("\nO Produto: " + produto.codigo + " foi criado com sucesso!");
     }
 
     listarproduto(): void {
@@ -28,11 +28,25 @@ export class ProdController implements ProdRepository{
 
     }
     
-    atualizarproduto(codigo: number): void {
-        throw new Error("Method not implemented.");
+    atualizar(codigo: Produto): void {
+        let buscaProduto = this.buscarNoArray(codigo.codigo);
+
+        if (buscaProduto != null){
+            this.listaProdutos[this.listaProdutos.indexOf(buscaProduto)] = codigo;
+        console.log("\nO Produto: " + codigo.codigo + " foi atualizado com sucesso!!");
+        }else
+            console.log("\nO produto: " + codigo.codigo + " não foi encontrado!" )
     }
     deletar(codigo: number): void {
-        throw new Error("Method not implemented.");
+        let buscaProduto = this.buscarNoArray(codigo);
+
+        if (buscaProduto != null){
+            this.listaProdutos.splice(this.listaProdutos.indexOf(buscaProduto),1);
+            console.log("\nO Produto: " + codigo + " foi deletado com sucesso!");
+        }else
+            console.log("\nO Produto: " + codigo + " não foi encontrado!");
+
+
     }
 
 

@@ -1,17 +1,23 @@
 import readlinesync = require("readline-sync");
 import { ProdController } from "./srs/Controller/ProdController";
-import { TipoProduto } from "./srs/Model/TipoProduto";
+import { Caneca } from "./srs/Model/Caneca";
 
 export function main() {
 
-    let produto: ProdController = new ProdController ();
+    let produtos: ProdController = new ProdController ();
 
     let opcao, codigo, preco: number;
-    let tamanho: string;
+    let tamanho, nomeproduto, tipo: string;
 
     console.log
 
-    //let pd1: TipoProduto = new TipoProduto(.(), 123, "Caneca Natalina", 30, "Caneca Personalizada"); produto.criarproduto(pd1);
+    let pd1: Caneca = new Caneca(123,"Caneca Natalina", "G", 35, "Caneca Personalizada");
+    produtos.gerarCodigo();
+
+    let pd2: Caneca = new Caneca(produtos.gerarCodigo(), "Caneca dia dos professores", "M", 25, "Vidro"); 
+    produtos.gerarCodigo();
+
+    produtos.listarproduto();
 
 
     while (true) {
@@ -23,7 +29,7 @@ export function main() {
         console.log("*****************************************************");
         console.log("                                                     ");
         console.log("            1 - Criar um Produto                     ");
-        console.log("            2 - Listar todas os Produtos             ");
+        console.log("            2 - Listar todos os Produtos             ");
         console.log("            3 - Buscar Produto por código            ");
         console.log("            4 - Atualizar Dados do Produto           ");
         console.log("            5 - Apagar Produto                       ");
@@ -45,23 +51,60 @@ export function main() {
             case 1:
                 console.log("\n\nCriar um Produto\n\n");
 
+                console.log("Digite o nome do Produto: ");
+                nomeproduto = readlinesync.question("");
+
+                console.log("Digite o tipo do Produto:  ");
+                tipo = readlinesync.question("");
+
+                console.log("Digite  o tamanho do Produto: ");
+                tamanho = readlinesync.question("");
+
+                console.log("Digite o preço do Produto: ");
+
+
                 break;
             case 2:
-                console.log("\n\nListar todas os Produtos\n\n");
+                console.log("\n\nListar todos os Produtos\n\n");
 
-                produto.listarproduto()
+                produtos.listarproduto()
 
                 break;
             case 3:
                 console.log("\n\nBuscar Produto por código\n\n");
+                console.log("Digire o código do Produto: ");
+                codigo = readlinesync.questionInt("");
+                produtos.buscarproduto(codigo);
 
                 break;
             case 4:
                 console.log("\n\nAtualizar Dados do Produto\n\n");
+                console.log("Digite o código do Produto: ")
+                codigo = readlinesync.questionInt("");
+
+                let produto = produtos.buscarNoArray(codigo);
+
+                if (produto !=null){
+                    console.log("Digite o nome do Produto: ");
+                    nomeproduto = readlinesync.question("");
+
+                    console.log("Digite o tipo de produto: ");
+                    tipo = readlinesync.question("");
+
+                    console.log("Digite o tamanho do Produto: ");
+                    tamanho = readlinesync.question("");
+
+                    console.log("Digite o preço do Produto: ");
+                    preco = readlinesync.questionFloat("");
+                }
+
 
                 break;
             case 5:
                 console.log("\n\nApagar Produto\n\n");
+                console.log("Digite o código do Produto: ");
+                codigo = readlinesync.questionInt("");
+                produtos.deletar(codigo);
 
                 break;
             default:
